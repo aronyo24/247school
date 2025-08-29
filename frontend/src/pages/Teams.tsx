@@ -25,12 +25,19 @@ const Teams = () => {
   useEffect(() => {
     fetchTeam()
       .then((data) => {
-        setTeamMembers(data);
+        if (Array.isArray(data)) {
+          setTeamMembers(data);
+          setError(null);
+        } else {
+          setTeamMembers([]);
+          setError("Invalid team data format.");
+        }
         setLoading(false);
       })
       .catch((err) => {
         console.error("Error fetching team:", err);
         setError("Failed to load team members.");
+        setTeamMembers([]);
         setLoading(false);
       });
   }, []);

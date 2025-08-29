@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-8f-%764dftss30o$a2jw9d4l%kq#c7tcwjug=my%)k2)vrl!dd
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+CORS_ALLOW_ALL_ORIGINS = True
 # Application definition
 INSTALLED_APPS = [
     'jazzmin',  # Jazzmin MUST come before 'django.contrib.admin'
